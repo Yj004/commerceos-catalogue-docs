@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVA International – System Flowchart</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap');
+
+  :root {
+    --primary: #1B3A6B;
+    --accent: #E8732A;
+    --green: #1A7A4A;
+    --red: #C0392B;
+    --purple: #6B3A8A;
+    --teal: #0F7A6B;
+    --bg: #F4F6FB;
+    --card: #FFFFFF;
+    --border: #D8E0F0;
+    --text: #1A1A2E;
+    --muted: #6B7A99;
+    --phase-1: #EEF3FB;
+    --phase-2: #FFF4ED;
+    --phase-3: #F0FBF4;
+    --phase-4: #F4F0FB;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .header {
+    background: var(--primary);
+    color: white;
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-left h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  .header-left p {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-top: 4px;
+  }
+
+  .header-badge {
+    background: var(--accent);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .tabs {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+
+  .tab {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--accent);
+  }
+
+  .tab:hover:not(.active) { color: var(--text); }
+
+  .content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 40px;
+  }
+
+  /* OVERVIEW FLOW */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .phase-block {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0;
+    margin-bottom: 0;
+  }
+
+  .phase-label {
+    padding: 24px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-right: 2px solid var(--border);
+    position: relative;
+  }
+
+  .phase-label::after {
+    content: '';
+    position: absolute;
+    right: -7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid white;
+    z-index: 1;
+  }
+
+  .phase-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    color: white;
+  }
+
+  .phase-info h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .phase-info p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  .phase-steps {
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .step-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 12px rgba(232,115,42,0.12);
+    transform: translateX(4px);
+  }
+
+  .step-card.active {
+    border-color: var(--accent);
+    background: #FFF8F4;
+  }
+
+  .step-left { display: flex; align-items: center; gap: 12px; }
+
+  .step-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .step-title { font-size: 14px; font-weight: 500; }
+  .step-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .step-role {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .step-arrow {
+    color: var(--muted);
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .step-card:hover .step-arrow { transform: translateX(3px); color: var(--accent); }
+
+  .connector {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 4px 24px;
+  }
+
+  .connector-line {
+    width: 2px;
+    height: 16px;
+    background: linear-gradient(to bottom, var(--border), var(--accent));
+    margin-left: 46px;
+    opacity: 0.6;
+  }
+
+  /* DETAIL PANEL */
+  .detail-overlay {
+    display: none;
+    position: fixed;
+    top: 0; right: 0;
+    width: 420px;
+    height: 100vh;
+    background: var(--card);
+    border-left: 1px solid var(--border);
+    z-index: 100;
+    overflow-y: auto;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.08);
+    flex-direction: column;
+  }
+
+  .detail-overlay.open { display: flex; }
+
+  .detail-header {
+    background: var(--primary);
+    color: white;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .detail-header h2 { font-size: 17px; font-weight: 600; }
+  .detail-header p { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+
+  .close-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: background 0.2s;
+  }
+
+  .close-btn:hover { background: rgba(255,255,255,0.25); }
+
+  .detail-body { padding: 24px; flex: 1; }
+
+  .detail-section { margin-bottom: 24px; }
+
+  .detail-section h4 {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .detail-section p { font-size: 14px; line-height: 1.6; color: var(--text); }
+
+  .field-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .field-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--bg);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .field-name { color: var(--text); font-weight: 500; }
+
+  .field-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 10px;
+  }
+
+  .req { background: #FDEAEA; color: var(--red); }
+  .opt { background: #EAF7ED; color: var(--green); }
+
+  .status-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .status-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .status-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .status-arrow { color: var(--muted); font-size: 12px; }
+
+  .approval-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+
+  .approval-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .approval-info h5 { font-size: 13px; font-weight: 600; }
+  .approval-info p { font-size: 12px; color: var(--muted); }
+
+  /* ROLES VIEW */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .role-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .role-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 20px rgba(232,115,42,0.1);
+  }
+
+  .role-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .role-avatar {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .role-name { font-size: 15px; font-weight: 600; }
+  .role-dept { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .role-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+
+  .perm-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .perm-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 10px;
+  }
+
+  .perm-create { background: #EAF3FE; color: #1A5FA8; }
+  .perm-approve { background: #EAF7ED; color: var(--green); }
+  .perm-view { background: #F4F0FB; color: var(--purple); }
+  .perm-edit { background: #FFF4ED; color: var(--accent); }
+  .perm-admin { background: var(--primary); color: white; }
+
+  /* MODULE VIEW */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .module-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .module-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 20px rgba(232,115,42,0.1);
+    transform: translateY(-2px);
+  }
+
+  .module-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+
+  .module-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .module-card p { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+
+  .feature-list { display: flex; flex-direction: column; gap: 6px; }
+
+  .feature-item {
+    font-size: 12px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feature-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* STATUS VIEW */
+  .status-diagram {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .status-node {
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 2px solid transparent;
+    cursor: default;
+    transition: all 0.2s;
+  }
+
+  .status-node:hover { transform: scale(1.05); }
+
+  .s-draft { background: #F1EFE8; color: #5F5E5A; border-color: #D3D1C7; }
+  .s-submitted { background: #EEF3FB; color: #185FA5; border-color: #B5D4F4; }
+  .s-content { background: #FFF8F0; color: #854F0B; border-color: #FAC775; }
+  .s-approved { background: #EAF7ED; color: var(--green); border-color: #C0DD97; }
+  .s-rejected { background: #FDEAEA; color: var(--red); border-color: #F09595; }
+  .s-published { background: var(--primary); color: white; border-color: var(--primary); }
+  .s-locked { background: #F4F0FB; color: var(--purple); border-color: #AFA9EC; }
+  .s-rework { background: #FFF0F0; color: #993C1D; border-color: #F5C4B3; }
+
+  .flow-arrow { font-size: 18px; color: var(--muted); }
+
+  .status-section { margin-bottom: 28px; }
+  .status-section h3 { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+
+  /* Legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* Overlay backdrop */
+  .backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.2);
+    z-index: 99;
+  }
+
+  .backdrop.open { display: block; }
+
+  /* REQUIREMENTS TAB */
+  .req-email-banner {
+    background: linear-gradient(135deg, var(--primary) 0%, #2a5298 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+  .req-email-banner h2 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .req-email-banner p { font-size: 13px; opacity: 0.85; line-height: 1.6; max-width: 900px; }
+  .req-email-meta {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    margin-top: 16px; font-size: 13px;
+  }
+  .req-email-meta span { background: rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 8px; }
+  .req-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .req-btn {
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    padding: 10px 18px; border-radius: 8px; border: none; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .req-btn-primary { background: var(--accent); color: white; }
+  .req-btn-primary:hover { filter: brightness(1.08); }
+  .req-btn-secondary { background: rgba(255,255,255,0.2); color: white; }
+  .req-btn-secondary:hover { background: rgba(255,255,255,0.3); }
+  .req-btn-outline { background: white; color: var(--primary); }
+  .req-btn-outline:hover { background: #f0f4ff; }
+
+  .req-intro {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .req-intro strong { color: var(--primary); }
+
+  .req-filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 24px; align-items: center;
+  }
+  .req-filter-bar span.label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-right: 8px; }
+  .req-chip {
+    font-size: 12px; font-weight: 600; padding: 8px 14px;
+    border-radius: 20px; border: 1px solid var(--border);
+    background: var(--card); cursor: pointer; transition: all 0.2s;
+  }
+  .req-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .req-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+  .req-team-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .req-team-block.hidden { display: none; }
+  .req-team-header {
+    padding: 18px 24px;
+    display: flex; align-items: flex-start; gap: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .req-team-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .req-team-header h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .req-team-header .dept { font-size: 12px; color: var(--muted); }
+  .req-team-header .summary { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+
+  .req-team-body { padding: 0 24px 24px; }
+  .req-subsection { margin-top: 20px; }
+  .req-subsection h4 {
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 12px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .req-table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+  .req-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+  }
+  .req-table th {
+    text-align: left; padding: 10px 14px;
+    background: var(--bg); font-weight: 600; font-size: 11px;
+    color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .req-table td {
+    padding: 12px 14px; border-top: 1px solid var(--border);
+    vertical-align: top; line-height: 1.5;
+  }
+  .req-table tr:hover td { background: #fafbfd; }
+  .req-table code {
+    font-size: 12px; background: var(--bg);
+    padding: 2px 6px; border-radius: 4px;
+  }
+  .req-yes { color: var(--green); font-weight: 600; }
+  .req-no { color: var(--muted); }
+  .req-warn { color: var(--accent); font-weight: 600; }
+
+  .req-checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .req-checklist li {
+    font-size: 13px; padding: 10px 14px;
+    background: var(--bg); border-radius: 8px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .req-checklist li::before { content: '☐'; color: var(--muted); flex-shrink: 0; }
+
+  .req-global-box {
+    background: #FEF9F4;
+    border: 1px solid #FAC775;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+  }
+  .req-global-box h3 { font-size: 15px; color: #854F0B; margin-bottom: 12px; }
+  .req-global-box ul { font-size: 13px; line-height: 1.8; padding-left: 20px; color: var(--text); }
+
+  .req-copy-toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--green); color: white;
+    padding: 12px 24px; border-radius: 8px;
+    font-size: 13px; font-weight: 600;
+    z-index: 200; display: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .req-copy-toast.show { display: block; }
+
+  @media (max-width: 700px) {
+    .content { padding: 20px; }
+    .tabs { padding: 0 20px; }
+    .header { padding: 20px; }
+    .phase-block { grid-template-columns: 1fr; }
+    .phase-label { border-right: none; border-bottom: 1px solid var(--border); }
+    .modules-grid { grid-template-columns: 1fr; }
+    .detail-overlay { width: 100%; }
+    .req-table { font-size: 12px; }
+    .req-email-meta { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>AVA International — System Flowchart</h1>
+    <p>E-Commerce Catalog & Product Launch Management System</p>
+  </div>
+  <span class="header-badge">UI WORKFLOW</span>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('flow', this)">📋 Full Workflow</div>
+  <div class="tab" onclick="switchTab('roles', this)">👥 Roles & Authority</div>
+  <div class="tab" onclick="switchTab('modules', this)">🧩 System Modules</div>
+  <div class="tab" onclick="switchTab('status', this)">🔄 Status Flows</div>
+  <div class="tab" onclick="switchTab('requirements', this)">📎 Team Requirements</div>
+</div>
+
+<div class="content">
+
+  <!-- FLOW TAB -->
+  <div id="tab-flow">
+    <div style="margin-bottom: 24px;">
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#1B3A6B"></div> Product Launch</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#E8732A"></div> Content Creation</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#1A7A4A"></div> Catalog Entry</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#6B3A8A"></div> Approval</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#0F7A6B"></div> Publishing & Sync</div>
+        <div style="font-size:12px; color:var(--muted); margin-left:auto;">Click any step for details →</div>
+      </div>
+    </div>
+
+    <div class="overview-grid">
+
+      <!-- PHASE 1 -->
+      <div class="phase-block">
+        <div class="phase-label" style="background: var(--phase-1);">
+          <div class="phase-num" style="background: var(--primary);">1</div>
+          <div class="phase-info">
+            <h3 style="color: var(--primary);">Initialization</h3>
+            <p>Product idea to barcode</p>
+          </div>
+        </div>
+        <div class="phase-steps">
+          <div class="step-card" onclick="openDetail('en')">
+            <div class="step-left">
+              <div class="step-icon" style="background: #EEF3FB;">🏷️</div>
+              <div>
+                <div class="step-title">EN / Barcode Creation (GS1)</div>
+                <div class="step-sub">GTIN generated from GS1 Portal → launch request created</div>
+              </div>
+            </div>
+            <span class="step-role" style="background:#EEF3FB; color:var(--primary);">Product Launch Team</span>
+            <span class="step-arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector"><div class="connector-line"></div></div>
+
+      <!-- PHASE 2 -->
+      <div class="phase-block">
+        <div class="phase-label" style="background: var(--phase-2);">
+          <div class="phase-num" style="background: var(--accent);">2</div>
+          <div class="phase-info">
+            <h3 style="color: var(--accent);">Content Creation</h3>
+            <p>Photography to approval</p>
+          </div>
+        </div>
+        <div class="phase-steps">
+          <div class="step-card" onclick="openDetail('task-assign')">
+            <div class="step-left">
+              <div class="step-icon" style="background: var(--phase-2);">📋</div>
+              <div>
+                <div class="step-title">Task Assignment</div>
+                <div class="step-sub">Director assigns to Graphic Team Head</div>
+              </div>
+            </div>
+            <span class="step-role" style="background:var(--phase-2); color:var(--accent);">Director</span>
+            <span class="step-arrow">›</span>
+          </div>
+          <div class="connector"><div class="connector-line" style="margin-left: 58px;"></div></div>
+          <div class="step-card" onclick="openDetail('content-prod')">
+            <div class="step-left">
+              <div class="step-icon" style="background: var(--phase-2);">🎨</div>
+              <div>
+                <div class="step-title">Content Production</div>
+                <div class="step-sub">Select content type + Google Drive link (no file upload)</div>
+              </div>
+            </div>
+            <span class="step-role" style="background:var(--phase-2); color:var(--accent);">Graphic Team</span>
+            <span class="step-arrow">›</span>
+          </div>
+          <div class="connector"><div class="connector-line" style="margin-left: 58px;"></div></div>
+          <div class="step-card" onclick="openDetail('content-approval')">
+            <div class="step-left">
+              <div class="step-icon" style="background: var(--phase-2);">✅</div>
+              <div>
+                <div class="step-title">3-Level Content Approval</div>
+                <div class="step-sub">Designer → Team Head → Director final</div>
+              </div>
+            </div>
+            <span class="step-role" style="background:var(--phase-2); color:var(--accent);">Director (Final)</span>
+            <span class="step-arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector"><div class="connector-line"></div></div>
+
+      <!-- PHASE 3 -->
+      <div class="phase-block">
+        <div class="phase-label" style="background: var(--phase-3);">
+          <div class="phase-num" style="background: var(--green);">3</div>
+          <div class="phase-info">
+            <h3 style="color: var(--green);">Catalog Entry</h3>
+            <p>Data entry & pricing</p>
+          </div>
+        </div>
+        <div class="phase-steps">
+          <div class="step-card" onclick="openDetail('catalog-entry')">
+            <div class="step-left">
+              <div class="step-icon" style="background: var(--phase-3);">📝</div>
+              <div>
+                <div class="step-title">Brand Team Catalog Entry</div>
+                <div class="step-sub">Product name, ASIN, category, model number, platform mapping</div>
+              </div>
+            </div>
+            <span class="step-role" style="background:var(--phase-3); color:var(--green);">Brand Executive</span>
+            <span class="step-arrow">›</span>
+          </div>
+          <div class="connector"><div class="connector-line" style="margin-left: 58px;"></div></div>
+          <div class="step-card" onclick="openDetail('finance-entry')">
+            <div class="step-left">
+              <div class="step-icon" style="background: var(--phase-3);">💰</div>
+              <div>
+                <div class="step-title">Finance & Pricing Data</div>
+                <div class="step-sub">Sourcing price, GST, HSN Code, margin, tax category</div>
+              </div>
+            </div>
+            <span class="step-role" style="background:var(--phase-3); color:var(--green);">Category Mgr + Finance Head</span>
+            <span class="step-arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector"><div class="connector-line"></div></div>
+
+      <!-- PHASE 4 -->
+      <div class="phase-block">
+        <div class="phase-label" style="background: var(--phase-4);">
+          <div class="phase-num" style="background: var(--purple);">4</div>
+          <div class="phase-info">
+            <h3 style="color: var(--purple);">Approval Workflow</h3>
+            <p>4-level sign-off</p>
+          </div>
+        </div>
+        <div class="phase-steps">
+          <div class="step-card" onclick="openDetail('approval-l1')">
+            <div class="step-left">
+              <div class="step-icon" style="background: var(--phase-4);">1️⃣</div>
+              <div>
+                <div class="step-title">Level 1 — Brand Executive Submits</div>
+                <div class="step-sub">Catalog submitted for review → Status: Submitted</div>
+              </div>
+            </div>
+            <span class="step-role" style="background:var(--phase-4); color:var(--purple);">Brand Executive</span>
+            <span class="step-arrow">›</span>
+          </div>
+          <div class="connector"><div class="connector-line" style="margin-left: 58px;"></div></div>
+          <div class="step-card" onclick="openDetail('approval-l2')">
+            <div class="step-left">
+              <div class="step-icon" style="background: var(--phase-4);">2️⃣</div>
+              <div>
+                <div class="step-title">Level 2 — Category Manager</div>
+                <div class="step-sub">Pricing, GST, margin, platform mapping review</div>
+              </div>
+            </div>
+            <span class="step-role" style="background:var(--phase-4); color:var(--purple);">Category Manager</span>
+            <span class="step-arrow">›</span>
+          </div>
+          <div class="connector"><div class="connector-line" style="margin-left: 58px;"></div></div>
+          <div class="step-card" onclick="openDetail('approval-l3')">
+            <div class="step-left">
+              <div class="step-icon" style="background: var(--phase-4);">3️⃣</div>
+              <div>
+                <div class="step-title">Level 3 — Director Approval 1</div>
+                <div class="step-sub">Product viability, catalog accuracy, brand compliance</div>
+              </div>
+            </div>
+            <span class="step-role" style="background:var(--phase-4); color:var(--purple);">Director 1</span>
+            <span class="step-arrow">›</span>
+          </div>
+          <div class="connector"><div class="connector-line" style="margin-left: 58px;"></div></div>
+          <div class="step-card" onclick="openDetail('approval-l4')">
+            <div class="step-left">
+              <div class="step-icon" style="background: var(--phase-4);">4️⃣</div>
+              <div>
+                <div class="step-title">Level 4 — Director Approval 2</div>
+                <div class="step-sub">Final validation and sign-off → Status: Final Approved</div>
+              </div>
+            </div>
+            <span class="step-role" style="background:var(--phase-4); color:var(--purple);">Director 2</span>
+            <span class="step-arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector"><div class="connector-line"></div></div>
+
+      <!-- PHASE 5 -->
+      <div class="phase-block">
+        <div class="phase-label" style="background: #E8F7F5;">
+          <div class="phase-num" style="background: var(--teal);">5</div>
+          <div class="phase-info">
+            <h3 style="color: var(--teal);">Publish & Sync</h3>
+            <p>Auto catalog activation</p>
+          </div>
+        </div>
+        <div class="phase-steps">
+          <div class="step-card" onclick="openDetail('publish')">
+            <div class="step-left">
+              <div class="step-icon" style="background: #E8F7F5;">🚀</div>
+              <div>
+                <div class="step-title">Catalog Published</div>
+                <div class="step-sub">Added to central DB · Platform mapping activated</div>
+              </div>
+            </div>
+            <span class="step-role" style="background:#E8F7F5; color:var(--teal);">System (Auto)</span>
+            <span class="step-arrow">›</span>
+          </div>
+          <div class="connector"><div class="connector-line" style="margin-left: 58px;"></div></div>
+          <div class="step-card" onclick="openDetail('sync')">
+            <div class="step-left">
+              <div class="step-icon" style="background: #E8F7F5;">🔄</div>
+              <div>
+                <div class="step-title">Dashboard API Sync</div>
+                <div class="step-sub">Incremental sync → Sales mapping live → Zero Unassigned</div>
+              </div>
+            </div>
+            <span class="step-role" style="background:#E8F7F5; color:var(--teal);">System (Auto)</span>
+            <span class="step-arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECONCILIATION BRANCH -->
+      <div style="margin-top: 32px; padding: 24px; background: var(--card); border: 2px dashed var(--border); border-radius: 12px;">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+          <span style="font-size: 22px;">⚡</span>
+          <div>
+            <div style="font-size: 15px; font-weight: 600; color: var(--red);">Unassigned Sales Reconciliation</div>
+            <div style="font-size: 12px; color: var(--muted);">Parallel workflow — triggered when unrecognized platform IDs generate sales</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <div class="step-card" onclick="openDetail('recon')" style="flex: 1; min-width: 180px;">
+            <div class="step-left">
+              <div class="step-icon" style="background: #FEF0F0;">🔍</div>
+              <div>
+                <div class="step-title">Unassigned Queue</div>
+                <div class="step-sub">Auto-detected unknown ASINs/FSNs</div>
+              </div>
+            </div>
+            <span class="step-arrow">›</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="step-card" onclick="openDetail('recon')" style="flex: 1; min-width: 180px;">
+            <div class="step-left">
+              <div class="step-icon" style="background: #FFF4ED;">📝</div>
+              <div>
+                <div class="step-title">Quick Catalog Creation</div>
+                <div class="step-sub">Pre-filled form → approval workflow</div>
+              </div>
+            </div>
+            <span class="step-arrow">›</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="step-card" style="flex: 1; min-width: 180px; pointer-events: none; opacity: 0.7;">
+            <div class="step-left">
+              <div class="step-icon" style="background: #EAF7ED;">✅</div>
+              <div>
+                <div class="step-title">Sales Mapped</div>
+                <div class="step-sub">Joins main approval workflow</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ROLES TAB -->
+  <div id="tab-roles" style="display:none;">
+    <div class="roles-grid">
+
+      <div class="role-card" onclick="openDetail('role-be')">
+        <div class="role-header">
+          <div class="role-avatar" style="background: #EEF3FB; font-size: 20px;">👤</div>
+          <div>
+            <div class="role-name">Brand Executive</div>
+            <div class="role-dept">Brand Management · Level 1</div>
+          </div>
+        </div>
+        <p class="role-desc">Creates initial catalog entries, fills all basic product fields, submits for review, and manages reconciliation queue entries.</p>
+        <div class="perm-tags">
+          <span class="perm-tag perm-create">Create Catalog</span>
+          <span class="perm-tag perm-edit">Edit Own Records</span>
+          <span class="perm-tag perm-view">View Brand Data</span>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="openDetail('role-bm')">
+        <div class="role-header">
+          <div class="role-avatar" style="background: #EEF3FB;">👨‍💼</div>
+          <div>
+            <div class="role-name">Brand Manager</div>
+            <div class="role-dept">Brand Management · Level 2</div>
+          </div>
+        </div>
+        <p class="role-desc">Reviews and corrects catalog entries submitted by Brand Executives. Quality control before escalation to Category Manager.</p>
+        <div class="perm-tags">
+          <span class="perm-tag perm-view">View All Brand</span>
+          <span class="perm-tag perm-edit">Correction Comments</span>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="openDetail('role-adv')">
+        <div class="role-header">
+          <div class="role-avatar" style="background: #FFF4ED;">📢</div>
+          <div>
+            <div class="role-name">Advertising Team</div>
+            <div class="role-dept">Advertising · RCM Authority</div>
+          </div>
+        </div>
+        <p class="role-desc">Exclusive authority to enter and maintain RCM in the catalog. No other role may edit RCM without Admin override (audited).</p>
+        <div class="perm-tags">
+          <span class="perm-tag perm-edit">RCM Field (Exclusive)</span>
+          <span class="perm-tag perm-view">View Catalog</span>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="openDetail('role-cm')">
+        <div class="role-header">
+          <div class="role-avatar" style="background: #FFF4ED;">📊</div>
+          <div>
+            <div class="role-name">Category Manager</div>
+            <div class="role-dept">Category Management · Level 2 Approver</div>
+          </div>
+        </div>
+        <p class="role-desc">Approves pricing, GST, and margin data. Validates platform mapping accuracy. Has exclusive edit rights to financial fields.</p>
+        <div class="perm-tags">
+          <span class="perm-tag perm-edit">Edit Pricing/GST</span>
+          <span class="perm-tag perm-approve">Approve Level 2</span>
+          <span class="perm-tag perm-view">View All Data</span>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="openDetail('role-fh')">
+        <div class="role-header">
+          <div class="role-avatar" style="background: #EAF7ED;">🏦</div>
+          <div>
+            <div class="role-name">Finance Head</div>
+            <div class="role-dept">Finance · Sumit Gola</div>
+          </div>
+        </div>
+        <p class="role-desc">Sole authority for HSN Code validation and tax category assignment. No other role may edit HSN Code.</p>
+        <div class="perm-tags">
+          <span class="perm-tag perm-edit">HSN Code (Exclusive)</span>
+          <span class="perm-tag perm-approve">Tax Category</span>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="openDetail('role-gd')">
+        <div class="role-header">
+          <div class="role-avatar" style="background: #FFF0F4;">🎨</div>
+          <div>
+            <div class="role-name">Graphic Designer</div>
+            <div class="role-dept">Content / Creative</div>
+          </div>
+        </div>
+        <p class="role-desc">Adds content type and Google Drive links for each deliverable. Marks tasks complete. No catalog field access — content module only.</p>
+        <div class="perm-tags">
+          <span class="perm-tag perm-create">Add Drive Links</span>
+          <span class="perm-tag perm-view">View Assigned Tasks</span>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="openDetail('role-gth')">
+        <div class="role-header">
+          <div class="role-avatar" style="background: #FFF0F4;">🖌️</div>
+          <div>
+            <div class="role-name">Graphic Team Head</div>
+            <div class="role-dept">Content / Creative · Level 2 Content Approver</div>
+          </div>
+        </div>
+        <p class="role-desc">Distributes tasks to designers. Reviews Drive links and content types. Approves or rejects before Director review.</p>
+        <div class="perm-tags">
+          <span class="perm-tag perm-edit">Assign Tasks</span>
+          <span class="perm-tag perm-approve">Approve Content L2</span>
+          <span class="perm-tag perm-view">All Content Tasks</span>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="openDetail('role-dir')">
+        <div class="role-header">
+          <div class="role-avatar" style="background: #F4F0FB;">👑</div>
+          <div>
+            <div class="role-name">Director</div>
+            <div class="role-dept">Executive · Final Authority</div>
+          </div>
+        </div>
+        <p class="role-desc">Final content approver. Catalog Approval Levels 3 and 4. Initiates content task assignments. Ultimate accountability.</p>
+        <div class="perm-tags">
+          <span class="perm-tag perm-approve">Catalog L3 & L4</span>
+          <span class="perm-tag perm-approve">Content Final</span>
+          <span class="perm-tag perm-view">All System Data</span>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="openDetail('role-admin')">
+        <div class="role-header">
+          <div class="role-avatar" style="background: var(--primary);">⚙️</div>
+          <div>
+            <div class="role-name" style="color:var(--primary);">Admin</div>
+            <div class="role-dept">IT / Operations · Full Access</div>
+          </div>
+        </div>
+        <p class="role-desc">System configuration, user management, full override access. Can force-advance or reset any workflow stage.</p>
+        <div class="perm-tags">
+          <span class="perm-tag perm-admin">Full System Access</span>
+          <span class="perm-tag perm-admin">Override Workflows</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODULES TAB -->
+  <div id="tab-modules" style="display:none;">
+    <div class="modules-grid">
+
+      <div class="module-card" onclick="openDetail('mod-launch')">
+        <div class="module-icon" style="background: #EEF3FB;">🏷️</div>
+        <h3>Product Launch Module</h3>
+        <p>Manages new product initialization from idea to barcode registration.</p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot" style="background: var(--primary);"></div>EN / GTIN tracking</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--primary);"></div>Launch request creation</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--primary);"></div>Timeline & ownership</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--primary);"></div>Status dashboard</div>
+        </div>
+      </div>
+
+      <div class="module-card" onclick="openDetail('mod-content')">
+        <div class="module-icon" style="background: #FFF4ED;">🎨</div>
+        <h3>Content Workflow Module</h3>
+        <p>End-to-end content creation, asset management, and 3-level approval.</p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot" style="background: var(--accent);"></div>Task assignment system</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--accent);"></div>Content type + Drive link (7 types)</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--accent);"></div>Version history</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--accent);"></div>3-level approval chain</div>
+        </div>
+      </div>
+
+      <div class="module-card" onclick="openDetail('mod-catalog')">
+        <div class="module-icon" style="background: #EAF7ED;">📦</div>
+        <h3>Catalog Management Module</h3>
+        <p>Central product master database with platform mapping and validation.</p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot" style="background: var(--green);"></div>Product master records</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--green);"></div>Platform ID mapping (4 platforms)</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--green);"></div>Duplicate prevention</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--green);"></div>RCM restricted to Advertising Team</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--green);"></div>Field-level access control</div>
+        </div>
+      </div>
+
+      <div class="module-card" onclick="openDetail('mod-approval')">
+        <div class="module-icon" style="background: #F4F0FB;">✅</div>
+        <h3>Approval Engine</h3>
+        <p>Orchestrates multi-level, role-based approval with full audit trail.</p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot" style="background: var(--purple);"></div>4-level sequential workflow</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--purple);"></div>Role-based routing</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--purple);"></div>Audit logs (immutable)</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--purple);"></div>SLA tracking & escalation</div>
+        </div>
+      </div>
+
+      <div class="module-card" onclick="openDetail('mod-recon')">
+        <div class="module-icon" style="background: #FEF0F0;">🔍</div>
+        <h3>Reconciliation Module</h3>
+        <p>Auto-detects unassigned sales and enables rapid catalog creation.</p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot" style="background: var(--red);"></div>Auto-detect unknown platform IDs</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--red);"></div>Unassigned queue management</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--red);"></div>Pre-filled catalog form</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--red);"></div>Bulk reconciliation support</div>
+        </div>
+      </div>
+
+      <div class="module-card" onclick="openDetail('mod-sync')">
+        <div class="module-icon" style="background: #E8F7F5;">🔄</div>
+        <h3>Dashboard Sync Engine</h3>
+        <p>Keeps analytics dashboard accurate and sales mapping live in real time.</p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-dot" style="background: var(--teal);"></div>Auto-trigger on catalog change</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--teal);"></div>Incremental sync</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--teal);"></div>Sync status monitoring</div>
+          <div class="feature-item"><div class="feature-dot" style="background: var(--teal);"></div>Manual re-sync (Admin)</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- STATUS TAB -->
+  <div id="tab-status" style="display:none;">
+    <div class="status-diagram">
+
+      <div class="status-section">
+        <h3>Catalog Record Status Flow</h3>
+        <div class="status-row">
+          <div class="status-node s-draft">Draft</div>
+          <div class="flow-arrow">→</div>
+          <div class="status-node s-submitted">Submitted</div>
+          <div class="flow-arrow">→</div>
+          <div class="status-node s-approved" style="background:#E8F0FB; color:var(--primary); border-color:#B5D4F4;">Category Approved</div>
+          <div class="flow-arrow">→</div>
+          <div class="status-node s-approved" style="background:#EAF3DE; color:#3B6D11; border-color:#C0DD97;">Director 1 Approved</div>
+          <div class="flow-arrow">→</div>
+          <div class="status-node s-approved">Director 2 Approved</div>
+          <div class="flow-arrow">→</div>
+          <div class="status-node s-published">Published ✓</div>
+        </div>
+        <div style="margin-top: 16px;">
+          <div style="font-size: 12px; color: var(--muted); margin-bottom: 8px;">Rejection paths (at any approval level):</div>
+          <div class="status-row">
+            <div class="status-node s-submitted" style="opacity:0.6; font-size:12px;">Any Approved State</div>
+            <div class="flow-arrow">→</div>
+            <div class="status-node s-rejected">Rejected</div>
+            <div class="flow-arrow">→</div>
+            <div class="status-node s-rework">Rework Required</div>
+            <div class="flow-arrow">→</div>
+            <div class="status-node s-draft" style="font-size:12px;">Returns to Draft</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-section">
+        <h3>Content Asset Status Flow</h3>
+        <div class="status-row" style="flex-wrap: wrap; gap: 8px;">
+          <div class="status-node s-draft" style="background:#F1EFE8;">Pending</div>
+          <div class="flow-arrow">→</div>
+          <div class="status-node s-submitted" style="background:#FFF4ED; color:var(--accent); border-color:#FAC775;">In Progress</div>
+          <div class="flow-arrow">→</div>
+          <div class="status-node s-submitted">Link Added</div>
+          <div class="flow-arrow">→</div>
+          <div class="status-node s-content" style="background:#FFF8F0; color:var(--accent); border-color:#FAC775;">Internal Review</div>
+          <div class="flow-arrow">→</div>
+          <div class="status-node s-approved">Approved</div>
+          <div class="flow-arrow">→</div>
+          <div class="status-node s-locked">Locked 🔒</div>
+        </div>
+      </div>
+
+      <div class="status-section">
+        <h3>Approval Actions Available by Role</h3>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+
+          <div class="approval-row" style="background: var(--phase-4);">
+            <div class="approval-num">L2</div>
+            <div class="approval-info">
+              <h5>Category Manager</h5>
+              <p>Approve or Reject with mandatory comments</p>
+            </div>
+          </div>
+
+          <div class="approval-row" style="background: var(--phase-4);">
+            <div class="approval-num">L3</div>
+            <div class="approval-info">
+              <h5>Director 1</h5>
+              <p>Approve or Send for Rework</p>
+            </div>
+          </div>
+
+          <div class="approval-row" style="background: var(--phase-4);">
+            <div class="approval-num">L4</div>
+            <div class="approval-info">
+              <h5>Director 2</h5>
+              <p>Final Approve or Return — triggers publish</p>
+            </div>
+          </div>
+
+          <div class="approval-row" style="background: #EEF3FB;">
+            <div class="approval-num" style="background: var(--red);">⚙</div>
+            <div class="approval-info">
+              <h5>Admin Override</h5>
+              <p>Force-advance or reset any workflow stage</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="status-section">
+        <h3>Platform Mapping Status</h3>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <div style="padding: 14px 20px; background: #F1EFE8; border-radius: 8px; text-align: center;">
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 6px;">Amazon</div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--text);">ASIN</div>
+            <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">B0XXXXXXXXX</div>
+          </div>
+          <div style="padding: 14px 20px; background: #FFF0F4; border-radius: 8px; text-align: center;">
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 6px;">Flipkart</div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--text);">FSN</div>
+            <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Alphanumeric</div>
+          </div>
+          <div style="padding: 14px 20px; background: #EAF7ED; border-radius: 8px; text-align: center;">
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 6px;">Jiomart</div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--text);">SKU</div>
+            <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Custom string</div>
+          </div>
+          <div style="padding: 14px 20px; background: #EEF3FB; border-radius: 8px; text-align: center;">
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 6px;">Shopify</div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--text);">Product ID</div>
+            <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Numeric</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- REQUIREMENTS TAB -->
+  <div id="tab-requirements" style="display:none;">
+
+    <div class="req-email-banner">
+      <h2>📎 Team-Wise Requirements & Data Formats</h2>
+      <p>
+        This tab lists <strong>exactly what each team must enter</strong>, in what format, and when — for the AVA Catalog & Product Launch system.
+        Use the buttons below to copy email context or open a draft to <strong>yashjeet.singh@avaipl.com</strong>.
+        Attach <code>TEAM_REQUIREMENTS_EMAIL.md</code> and <code>REQUIREMENTS_ASSESSMENT.md</code> from the docs folder.
+      </p>
+      <div class="req-email-meta">
+        <span><strong>To:</strong> yashjeet.singh@avaipl.com</span>
+        <span><strong>Subject:</strong> AVA Catalog System — Team-Wise Requirements & Formats</span>
+        <span><strong>Attach:</strong> FEATURE_DOCS.md, REQUIREMENTS_ASSESSMENT.md, TEAM_REQUIREMENTS_EMAIL.md</span>
+      </div>
+      <div class="req-actions">
+        <button class="req-btn req-btn-primary" onclick="copyEmailContext()">📋 Copy Email Body</button>
+        <button class="req-btn req-btn-secondary" onclick="openMailto()">✉️ Open in Mail App</button>
+        <button class="req-btn req-btn-outline" onclick="window.print()">🖨️ Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="req-intro">
+      <strong>Why this document exists:</strong> Sales on Amazon, Flipkart, Jiomart, and Shopify were landing in an <strong>"Unassigned"</strong> bucket because platform IDs (ASIN, FSN, SKU) were missing from the catalog. This system fixes that with a controlled workflow — each team owns specific fields and formats. <strong>No one should publish a product until all mandatory fields and approvals are complete.</strong>
+    </div>
+
+    <div class="req-global-box">
+      <h3>⚠️ Global Rules — Applies to ALL Teams</h3>
+      <ul>
+        <li><strong>Cannot publish</strong> without: Brand, Category, RCM (Advertising), HSN (Finance), GST, Platform ID, and all 4 catalog approvals.</li>
+        <li><strong>No duplicates:</strong> Same ASIN, FSN, or Model Number cannot exist twice in the system.</li>
+        <li><strong>Field locks:</strong> You can only edit fields your role owns. Other fields are read-only.</li>
+        <li><strong>RCM</strong> is entered only by the <strong>Advertising Team</strong> — not Brand or Category teams.</li>
+        <li><strong>HSN Code</strong> is entered only by <strong>Finance Head (Sumit Gola)</strong>.</li>
+        <li>After publish, dashboard sync runs automatically within <strong>2 minutes</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="req-filter-bar">
+      <span class="label">Filter by team:</span>
+      <button class="req-chip active" data-team="all" onclick="filterTeam('all', this)">All Teams</button>
+      <button class="req-chip" data-team="launch" onclick="filterTeam('launch', this)">Product Launch</button>
+      <button class="req-chip" data-team="content" onclick="filterTeam('content', this)">Content / Creative</button>
+      <button class="req-chip" data-team="brand" onclick="filterTeam('brand', this)">Brand Team</button>
+      <button class="req-chip" data-team="advertising" onclick="filterTeam('advertising', this)">Advertising</button>
+      <button class="req-chip" data-team="category" onclick="filterTeam('category', this)">Category Manager</button>
+      <button class="req-chip" data-team="finance" onclick="filterTeam('finance', this)">Finance</button>
+      <button class="req-chip" data-team="director" onclick="filterTeam('director', this)">Director</button>
+      <button class="req-chip" data-team="admin" onclick="filterTeam('admin', this)">Admin / IT</button>
+      <button class="req-chip" data-team="recon" onclick="filterTeam('recon', this)">Reconciliation</button>
+    </div>
+
+    <!-- TEAM: PRODUCT LAUNCH -->
+    <div class="req-team-block" data-team="launch">
+      <div class="req-team-header" style="background: var(--phase-1);">
+        <div class="req-team-icon" style="background: #EEF3FB;">🏷️</div>
+        <div>
+          <h3>Product Launch Team + GS1 Team</h3>
+          <div class="dept">Phase 1 — Product Initialization · Role: ROLE_PLT, ROLE_GS1</div>
+          <p class="summary">You start every new product. Create the EN/barcode from GS1 and open the launch request in the system. Without this step, nothing else can begin.</p>
+        </div>
+      </div>
+      <div class="req-team-body">
+        <div class="req-subsection">
+          <h4>Fields You Must Enter (Format & Rules)</h4>
+          <div class="req-table-wrap">
+            <table class="req-table">
+              <thead><tr><th>Field</th><th>Format</th><th>Required?</th><th>Example</th><th>Your Action</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Product Name</strong></td><td>Text, 3–200 characters</td><td class="req-yes">Yes</td><td><code>AVA Herbal Face Wash 100ml</code></td><td>Enter exact market name</td></tr>
+                <tr><td><strong>Brand</strong></td><td>Select from brand master list</td><td class="req-yes">Yes</td><td><code>AVA Naturals</code></td><td>Pick correct brand — no free typing if list exists</td></tr>
+                <tr><td><strong>Product Type</strong></td><td>Select from product type list</td><td class="req-yes">Yes</td><td><code>Skincare / Face Wash</code></td><td>Choose closest type</td></tr>
+                <tr><td><strong>GTIN / Barcode</strong></td><td>Numeric, 8–14 digits (from GS1)</td><td class="req-yes">Yes</td><td><code>8901234567890</code></td><td>Copy from GS1 portal — do not invent</td></tr>
+                <tr><td><strong>Initial Category</strong></td><td>Select from category tree</td><td class="req-yes">Yes</td><td><code>Personal Care &gt; Face Care</code></td><td>Best-fit category at launch</td></tr>
+                <tr><td><strong>Launch Date</strong></td><td>Date <code>YYYY-MM-DD</code></td><td class="req-yes">Yes</td><td><code>2026-06-15</code></td><td>Planned go-live date</td></tr>
+                <tr><td><strong>Requested By</strong></td><td>Auto-filled (your user ID)</td><td class="req-yes">Yes</td><td>System fills</td><td>Verify name is correct</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="req-subsection">
+          <h4>Status You Set</h4>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:10px;"><code>Draft</code> → <code>EN Created</code> (after GS1 barcode is confirmed)</p>
+        </div>
+        <div class="req-subsection">
+          <h4>Your Checklist Before Handoff</h4>
+          <ul class="req-checklist">
+            <li>GTIN verified on GS1 portal and matches physical packaging</li>
+            <li>Launch request created in system with all 7 fields above</li>
+            <li>Status updated to <strong>EN Created</strong></li>
+            <li>Director / Content team notified for next phase</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM: CONTENT -->
+    <div class="req-team-block" data-team="content">
+      <div class="req-team-header" style="background: var(--phase-2);">
+        <div class="req-team-icon" style="background: #FFF4ED;">🎨</div>
+        <div>
+          <h3>Content / Creative Team (Graphic Designer + Team Head)</h3>
+          <div class="dept">Phase 2 — Content Workflow · Role: ROLE_GD, ROLE_GTH</div>
+          <p class="summary">You produce all visual and copy assets. You do <strong>not</strong> touch catalog, pricing, or platform IDs. Director assigns work to Team Head; Team Head assigns to Designers.</p>
+        </div>
+      </div>
+      <div class="req-team-body">
+        <div class="req-subsection">
+          <h4>How to Submit Content (No File Upload in System)</h4>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.6;">Store all files on <strong>Google Drive</strong> (or shared team drive). In the system, only select the <strong>content type</strong> and paste the <strong>Drive link</strong> — one row per deliverable.</p>
+          <div class="req-table-wrap">
+            <table class="req-table">
+              <thead><tr><th>Step</th><th>Field</th><th>Format</th><th>Required?</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><strong>Content Type</strong></td><td>Select from dropdown (7 types)</td><td class="req-yes">Yes</td><td>Product Images</td></tr>
+                <tr><td>2</td><td><strong>Drive Link</strong></td><td>Valid URL — Google Drive share link</td><td class="req-yes">Yes</td><td><code>https://drive.google.com/drive/folders/abc123</code></td></tr>
+                <tr><td>3</td><td><strong>Notes</strong> (optional)</td><td>Short text</td><td class="req-no">No</td><td>Final v2 — white background set</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="req-subsection" style="margin-top:16px;">
+            <h4>Content Types (Dropdown Options)</h4>
+            <div class="req-table-wrap">
+              <table class="req-table">
+                <thead><tr><th>Content Type</th><th>What Goes on Drive</th><th>Required?</th></tr></thead>
+                <tbody>
+                  <tr><td>Product Images</td><td>Folder with JPG/PNG/TIFF — white background shots</td><td class="req-yes">Yes</td></tr>
+                  <tr><td>Lifestyle Images</td><td>Folder with in-use / model shots</td><td class="req-warn">As briefed</td></tr>
+                  <tr><td>A+ Content</td><td>Folder with HTML/PDF modules</td><td class="req-warn">As briefed</td></tr>
+                  <tr><td>Infographics</td><td>Folder with JPG/PNG/AI/PSD</td><td class="req-warn">As briefed</td></tr>
+                  <tr><td>Videos</td><td>Folder with MP4/MOV (1080p+)</td><td class="req-warn">As briefed</td></tr>
+                  <tr><td>Copywriting</td><td>Folder with DOCX/PDF — titles, bullets, SEO</td><td class="req-yes">Yes</td></tr>
+                  <tr><td>Banners</td><td>Folder with campaign creatives</td><td class="req-no">Optional</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="req-subsection">
+            <h4>Drive Link Rules</h4>
+            <ul class="req-checklist">
+              <li>Link must open without login for reviewers (or use “Anyone with link” / shared with AVA domain)</li>
+              <li>Use one link per content type row — do not combine types in one row</li>
+              <li>Accepted: <code>drive.google.com</code>, <code>docs.google.com</code> URLs</li>
+              <li>Files stay on Drive — system stores link only, not the file</li>
+            </ul>
+          </div>
+        </div>
+        <div class="req-subsection">
+          <h4>Approval Actions by Role</h4>
+          <div class="req-table-wrap">
+            <table class="req-table">
+              <thead><tr><th>Role</th><th>Action</th><th>When</th></tr></thead>
+              <tbody>
+                <tr><td>Graphic Designer</td><td>Mark <strong>Completed</strong></td><td>After all assigned content types have Drive links added</td></tr>
+                <tr><td>Graphic Team Head</td><td><strong>Approve</strong> or <strong>Reject</strong> (comment required if reject)</td><td>After designer marks complete</td></tr>
+                <tr><td>Director</td><td><strong>Approve</strong> or <strong>Rework</strong></td><td>Final content sign-off → status <strong>Locked</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="req-subsection">
+          <h4>Content Status Flow</h4>
+          <p style="font-size:13px;"><code>Pending</code> → <code>In Progress</code> → <code>Link Added</code> → <code>Internal Review</code> → <code>Approved</code> → <code>Locked</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM: BRAND -->
+    <div class="req-team-block" data-team="brand">
+      <div class="req-team-header" style="background: var(--phase-3);">
+        <div class="req-team-icon" style="background: #EAF7ED;">📝</div>
+        <div>
+          <h3>Brand Team (Brand Executive + Brand Manager)</h3>
+          <div class="dept">Phase 3 — Catalog Entry · Role: ROLE_BE, ROLE_BM</div>
+          <p class="summary"><strong>Brand Executive</strong> enters catalog data and platform IDs. <strong>Brand Manager</strong> reviews quality and adds correction comments. You do <strong>not</strong> enter RCM, pricing, GST, or HSN.</p>
+        </div>
+      </div>
+      <div class="req-team-body">
+        <div class="req-subsection">
+          <h4>Brand Executive — Fields to Enter</h4>
+          <div class="req-table-wrap">
+            <table class="req-table">
+              <thead><tr><th>Field</th><th>Format</th><th>Required?</th><th>Example</th><th>Do NOT Edit</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Product Name</strong></td><td>Text, 3–200 chars</td><td class="req-yes">Yes</td><td><code>AVA Herbal Face Wash</code></td><td>—</td></tr>
+                <tr><td><strong>Brand</strong></td><td>Lookup</td><td class="req-yes">Yes</td><td><code>AVA Naturals</code></td><td>—</td></tr>
+                <tr><td><strong>Master Category</strong></td><td>Lookup</td><td class="req-yes">Yes</td><td><code>Face Care</code></td><td>—</td></tr>
+                <tr><td><strong>RCM</strong></td><td>—</td><td class="req-yes">Yes (must exist)</td><td>—</td><td class="req-warn">Advertising Team only</td></tr>
+                <tr><td><strong>PLC</strong></td><td>Text / Lookup</td><td class="req-yes">Yes</td><td><code>PLC-FW-001</code></td><td>—</td></tr>
+                <tr><td><strong>Model Number</strong></td><td>Text, 2–50 chars, <strong>unique</strong></td><td class="req-yes">Yes</td><td><code>AVA-FW-100ML</code></td><td>—</td></tr>
+                <tr><td><strong>Pack Size</strong></td><td>Text</td><td class="req-yes">Yes</td><td><code>100ml</code> or <code>1x6</code></td><td>—</td></tr>
+                <tr><td><strong>Description</strong></td><td>Text, <strong>min 50 characters</strong></td><td class="req-yes">Yes</td><td>Full product description</td><td>—</td></tr>
+                <tr><td><strong>Platform + ID</strong></td><td>See platform table below</td><td class="req-yes">Yes</td><td>ASIN / FSN / SKU</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="req-subsection">
+          <h4>Platform ID Formats (Critical — Prevents Unassigned Sales)</h4>
+          <div class="req-table-wrap">
+            <table class="req-table">
+              <thead><tr><th>Platform</th><th>Field Name</th><th>Format Rule</th><th>Valid Example</th><th>Invalid Example</th></tr></thead>
+              <tbody>
+                <tr><td>Amazon</td><td>ASIN</td><td>Starts with <code>B0</code> + 8 alphanumeric</td><td><code>B0ABCD1234</code></td><td><code>12345</code>, empty</td></tr>
+                <tr><td>Flipkart</td><td>FSN</td><td>Alphanumeric, 6–20 chars</td><td><code>SHOGAAEEGEQH5Z8</code></td><td>Special chars only</td></tr>
+                <tr><td>Jiomart</td><td>SKU</td><td>Custom string, 3–50 chars</td><td><code>JIO-AVA-FW-100</code></td><td>Blank</td></tr>
+                <tr><td>Shopify</td><td>Product ID</td><td>Numeric string</td><td><code>8234567890123</code></td><td>Letters only</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="req-subsection">
+          <h4>Brand Manager — Your Role</h4>
+          <ul class="req-checklist">
+            <li>Review Brand Executive entries for accuracy before Category Manager sees them</li>
+            <li>Add correction comments (you cannot edit restricted fields)</li>
+            <li>Confirm platform ID matches live listing on marketplace</li>
+          </ul>
+        </div>
+        <div class="req-subsection">
+          <h4>Submit Action (Brand Executive)</h4>
+          <p style="font-size:13px;line-height:1.6;">When all fields are complete, click <strong>Submit for Review</strong>. Status becomes <code>Submitted</code>. Category Manager and Advertising Team (for RCM) are notified.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM: ADVERTISING -->
+    <div class="req-team-block" data-team="advertising">
+      <div class="req-team-header" style="background: #FFF8F0;">
+        <div class="req-team-icon" style="background: #FFF4ED;">📢</div>
+        <div>
+          <h3>Advertising Team</h3>
+          <div class="dept">Catalog — RCM Authority · Role: ROLE_ADV · EXCLUSIVE</div>
+          <p class="summary"><strong>You are the only team allowed to enter or change RCM.</strong> No Brand Executive, Category Manager, or Director should edit this field. Catalog cannot be published without RCM.</p>
+        </div>
+      </div>
+      <div class="req-team-body">
+        <div class="req-subsection">
+          <h4>Your Field</h4>
+          <div class="req-table-wrap">
+            <table class="req-table">
+              <thead><tr><th>Field</th><th>Format</th><th>Required?</th><th>When to Fill</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><td><strong>RCM</strong></td><td>Text or lookup from RCM master list (confirm with business)</td><td class="req-yes">Yes — blocks publish</td><td>After Brand Executive submits catalog; before Category approval</td><td><code>RCM-NAT-FW-2026</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="req-subsection">
+          <h4>Your Checklist</h4>
+          <ul class="req-checklist">
+            <li>RCM assigned per advertising / campaign structure</li>
+            <li>RCM matches correct brand and product line</li>
+            <li>Notify Brand Executive if RCM cannot be assigned (blocker)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM: CATEGORY -->
+    <div class="req-team-block" data-team="category">
+      <div class="req-team-header" style="background: #FFF4ED;">
+        <div class="req-team-icon" style="background: #FFF0E8;">📊</div>
+        <div>
+          <h3>Category Manager</h3>
+          <div class="dept">Pricing + Approval Level 2 · Role: ROLE_CM</div>
+          <p class="summary">You own all pricing fields and approve catalog at Level 2. You review GST, margin, sourcing price, and platform mapping accuracy.</p>
+        </div>
+      </div>
+      <div class="req-team-body">
+        <div class="req-subsection">
+          <h4>Fields You Must Enter</h4>
+          <div class="req-table-wrap">
+            <table class="req-table">
+              <thead><tr><th>Field</th><th>Format</th><th>Required?</th><th>Allowed Values / Example</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Sourcing Price</strong></td><td>Number, INR, 2 decimals</td><td class="req-yes">Yes</td><td><code>1299.00</code></td></tr>
+                <tr><td><strong>GST %</strong></td><td>Number (percentage)</td><td class="req-yes">Yes</td><td>Only: <code>0</code>, <code>5</code>, <code>12</code>, <code>18</code>, <code>28</code></td></tr>
+                <tr><td><strong>Margin %</strong></td><td>Number, 0–100, up to 2 decimals</td><td class="req-yes">Yes</td><td><code>32.50</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="req-subsection">
+          <h4>Approval Level 2 — Your Decision</h4>
+          <div class="req-table-wrap">
+            <table class="req-table">
+              <thead><tr><th>Action</th><th>When to Use</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Approve</strong></td><td>Pricing correct, platform IDs verified, RCM & HSN present</td><td>Status → <code>Category Approved</code> → goes to Director 1</td></tr>
+                <tr><td><strong>Reject</strong></td><td>Errors in data — comment <strong>mandatory</strong></td><td>Returns to <code>Draft</code> for Brand Executive</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM: FINANCE -->
+    <div class="req-team-block" data-team="finance">
+      <div class="req-team-header" style="background: #EAF7ED;">
+        <div class="req-team-icon" style="background: #D4F0E0;">🏦</div>
+        <div>
+          <h3>Finance Team (Finance Head + Finance Team)</h3>
+          <div class="dept">Compliance · Role: ROLE_FH (Sumit Gola), ROLE_FIN</div>
+          <p class="summary"><strong>Finance Head</strong> exclusively owns HSN Code. <strong>Finance Team</strong> assigns Tax Category. Catalog cannot publish without both.</p>
+        </div>
+      </div>
+      <div class="req-team-body">
+        <div class="req-subsection">
+          <h4>Field Formats</h4>
+          <div class="req-table-wrap">
+            <table class="req-table">
+              <thead><tr><th>Field</th><th>Who Enters</th><th>Format</th><th>Example</th><th>Validation</th></tr></thead>
+              <tbody>
+                <tr><td><strong>HSN Code</strong></td><td>Finance Head only</td><td>6 or 8 digit numeric string</td><td><code>33049910</code></td><td>No letters, no spaces</td></tr>
+                <tr><td><strong>Tax Category</strong></td><td>Finance Team</td><td>Lookup / predefined list</td><td><code>GST 18% Cosmetics</code></td><td>Must match GST slab</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM: DIRECTOR -->
+    <div class="req-team-block" data-team="director">
+      <div class="req-team-header" style="background: var(--phase-4);">
+        <div class="req-team-icon" style="background: #EDE8F8;">👑</div>
+        <div>
+          <h3>Director</h3>
+          <div class="dept">Executive Approval · Role: ROLE_DIR</div>
+          <p class="summary">You assign content tasks, give final content approval, and approve catalog at Level 3 and Level 4 (final publish trigger).</p>
+        </div>
+      </div>
+      <div class="req-team-body">
+        <div class="req-subsection">
+          <h4>Your Responsibilities (No Direct Data Entry)</h4>
+          <div class="req-table-wrap">
+            <table class="req-table">
+              <thead><tr><th>Area</th><th>Level</th><th>Actions</th><th>What You Review</th></tr></thead>
+              <tbody>
+                <tr><td>Content</td><td>L3 Final</td><td>Approve / Rework</td><td>Asset quality, brand compliance</td></tr>
+                <tr><td>Catalog</td><td>L3</td><td>Approve / Rework</td><td>Product viability, catalog accuracy</td></tr>
+                <tr><td>Catalog</td><td>L4 Final</td><td>Final Approve / Return</td><td>Final sign-off → triggers <strong>Published</strong></td></tr>
+                <tr><td>Content Tasks</td><td>—</td><td>Assign to Graphic Team Head</td><td>Photography, copy, A+ scope</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM: ADMIN -->
+    <div class="req-team-block" data-team="admin">
+      <div class="req-team-header" style="background: #EEF3FB;">
+        <div class="req-team-icon" style="background: var(--primary); color: white;">⚙️</div>
+        <div>
+          <h3>Admin / IT Team</h3>
+          <div class="dept">System Operations · Role: ROLE_ADMIN</div>
+          <p class="summary">Full system access. User management, workflow override, manual dashboard re-sync. Use override only with audit trail for exceptions.</p>
+        </div>
+      </div>
+      <div class="req-team-body">
+        <div class="req-subsection">
+          <h4>Operational Requirements</h4>
+          <ul class="req-checklist">
+            <li>Create user accounts and assign correct roles per team</li>
+            <li>Monitor failed dashboard syncs and re-trigger if needed</li>
+            <li>Review audit logs for override actions weekly</li>
+            <li>Maintain brand master, category tree, and RCM lookup lists</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM: RECONCILIATION -->
+    <div class="req-team-block" data-team="recon">
+      <div class="req-team-header" style="background: #FEF0F0;">
+        <div class="req-team-icon" style="background: #FDEAEA;">🔍</div>
+        <div>
+          <h3>Reconciliation (Brand Executive Led)</h3>
+          <div class="dept">Parallel Workflow — Unassigned Sales · Module 5</div>
+          <p class="summary">When sales arrive for an unknown ASIN/FSN/SKU, the system adds it to the <strong>Unassigned Queue</strong>. Brand Executive completes catalog using pre-filled platform ID, then normal approval flow runs.</p>
+        </div>
+      </div>
+      <div class="req-team-body">
+        <div class="req-subsection">
+          <h4>Step-by-Step (Simple)</h4>
+          <div class="req-table-wrap">
+            <table class="req-table">
+              <thead><tr><th>Step</th><th>Who</th><th>What to Do</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Brand Executive</td><td>Open <strong>Reconciliation Dashboard</strong></td></tr>
+                <tr><td>2</td><td>Brand Executive</td><td>Review: Platform, ASIN/SKU, Sales Value, Order Count</td></tr>
+                <tr><td>3</td><td>Brand Executive</td><td>Click <strong>Add to Catalog</strong> — form pre-fills Platform + ID</td></tr>
+                <tr><td>4</td><td>Brand Executive</td><td>Fill remaining catalog fields (not RCM/HSN/pricing)</td></tr>
+                <tr><td>5</td><td>Advertising + Finance + Category</td><td>Complete their fields as usual</td></tr>
+                <tr><td>6</td><td>Directors</td><td>Approve L3 & L4 → Published → sales mapped</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="req-copy-toast" id="copy-toast">✓ Email context copied to clipboard</div>
+
+</div>
+
+<!-- DETAIL PANEL -->
+<div class="backdrop" id="backdrop" onclick="closeDetail()"></div>
+<div class="detail-overlay" id="detail-panel">
+  <div class="detail-header">
+    <div>
+      <h2 id="detail-title">—</h2>
+      <p id="detail-subtitle">—</p>
+    </div>
+    <button class="close-btn" onclick="closeDetail()">✕</button>
+  </div>
+  <div class="detail-body" id="detail-body"></div>
+</div>
+
+<script>
+const details = {
+  'en': {
+    title: 'EN / Barcode Creation',
+    subtitle: 'Phase 1 — Product Initialization',
+    body: `
+      <div class="detail-section">
+        <h4>Process</h4>
+        <p>Product EN is created from the GS1 Portal. A Barcode / GTIN is generated, and an initial product launch request is created in the system. This is the entry point for every product in AVA International.</p>
+      </div>
+      <div class="detail-section">
+        <h4>Responsible Roles</h4>
+        <div class="field-list">
+          <div class="field-item"><span class="field-name">Product Launch Team</span><span class="field-badge req">Primary</span></div>
+          <div class="field-item"><span class="field-name">GS1 Team</span><span class="field-badge req">Support</span></div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Mandatory Fields at This Stage</h4>
+        <div class="field-list">
+          <div class="field-item"><span class="field-name">Product Name</span><span class="field-badge req">Required</span></div>
+          <div class="field-item"><span class="field-name">Brand</span><span class="field-badge req">Required</span></div>
+          <div class="field-item"><span class="field-name">Product Type</span><span class="field-badge req">Required</span></div>
+          <div class="field-item"><span class="field-name">GTIN / Barcode</span><span class="field-badge req">Required</span></div>
+          <div class="field-item"><span class="field-name">Initial Category</span><span class="field-badge req">Required</span></div>
+          <div class="field-item"><span class="field-name">Launch Date</span><span class="field-badge req">Required</span></div>
+          <div class="field-item"><span class="field-name">Requested By</span><span class="field-badge opt">Auto-filled</span></div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Status After This Step</h4>
+        <div class="status-flow">
+          <div class="status-step"><div class="status-dot" style="background:#D3D1C7"></div>Draft</div>
+          <div class="status-arrow" style="margin-left:5px;">↓</div>
+          <div class="status-step"><div class="status-dot" style="background:var(--accent)"></div><strong>EN Created</strong></div>
+        </div>
+      </div>`
+  },
+  'task-assign': {
+    title: 'Task Assignment to Content Team',
+    subtitle: 'Phase 2 — Content Workflow',
+    body: `
+      <div class="detail-section">
+        <h4>Assigned By</h4>
+        <p>Director or Product Launch Authority assigns content production tasks to the Graphic Team Head.</p>
+      </div>
+      <div class="detail-section">
+        <h4>Task Scope</h4>
+        <div class="field-list">
+          <div class="field-item"><span class="field-name">Product Photography</span><span class="field-badge req">Included</span></div>
+          <div class="field-item"><span class="field-name">Infographics</span><span class="field-badge req">Included</span></div>
+          <div class="field-item"><span class="field-name">Banner Graphics</span><span class="field-badge req">Included</span></div>
+          <div class="field-item"><span class="field-name">Copywriting</span><span class="field-badge req">Included</span></div>
+          <div class="field-item"><span class="field-name">SEO Content</span><span class="field-badge req">Included</span></div>
+        </div>
+      </div>`
+  },
+  'content-prod': {
+    title: 'Content Production',
+    subtitle: 'Phase 2 — Graphic Team · Drive Links Only',
+    body: `
+      <div class="detail-section">
+        <h4>No File Upload — Use Drive Links</h4>
+        <p>Files are stored on Google Drive. In the system, add one row per deliverable: select <strong>Content Type</strong> and paste the <strong>Drive link</strong>.</p>
+      </div>
+      <div class="detail-section">
+        <h4>Fields Per Content Row</h4>
+        <div class="field-list">
+          <div class="field-item"><span class="field-name">Content Type</span><span class="field-badge req">Required · Dropdown</span></div>
+          <div class="field-item"><span class="field-name">Drive Link</span><span class="field-badge req">Required · URL</span></div>
+          <div class="field-item"><span class="field-name">Notes</span><span class="field-badge opt">Optional</span></div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Content Types (Select One Per Row)</h4>
+        <div class="field-list">
+          <div class="field-item"><span class="field-name">Product Images</span><span class="field-badge req">Drive folder</span></div>
+          <div class="field-item"><span class="field-name">Lifestyle Images</span><span class="field-badge opt">Drive folder</span></div>
+          <div class="field-item"><span class="field-name">A+ Content</span><span class="field-badge opt">Drive folder</span></div>
+          <div class="field-item"><span class="field-name">Infographics</span><span class="field-badge opt">Drive folder</span></div>
+          <div class="field-item"><span class="field-name">Videos</span><span class="field-badge opt">Drive folder</span></div>
+          <div class="field-item"><span class="field-name">Copywriting</span><span class="field-badge req">Drive folder</span></div>
+          <div class="field-item"><span class="field-name">Banners</span><span class="field-badge opt">Drive folder</span></div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Drive Link Format</h4>
+        <div class="field-list">
+          <div class="field-item"><span class="field-name">Valid hosts</span><span class="field-badge opt">drive.google.com</span></div>
+          <div class="field-item"><span class="field-name">Access</span><span class="field-badge req">Reviewers must open link</span></div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Status Progression</h4>
+        <div class="status-flow">
+          <div class="status-step"><div class="status-dot" style="background:#D3D1C7"></div>Pending</div>
+          <div class="status-arrow" style="margin-left:5px;">↓</div>
+          <div class="status-step"><div class="status-dot" style="background:var(--accent)"></div>In Progress</div>
+          <div class="status-arrow" style="margin-left:5px;">↓</div>
+          <div class="status-step"><div class="status-dot" style="background:#185FA5"></div>Link Added</div>
+        </div>
+      </div>`
+  },
+  'content-approval': {
+    title: '3-Level Content Approval',
+    subtitle: 'Phase 2 — Approval Chain',
+    body: `
+      <div class="detail-section">
+        <h4>Approval Levels</h4>
+        <div class="approval-row" style="background:var(--phase-2); margin-bottom:8px;">
+          <div class="approval-num">L1</div>
+          <div class="approval-info"><h5>Graphic Designer</h5><p>Marks task as Completed — self-certification of delivery</p></div>
+        </div>
+        <div class="approval-row" style="background:var(--phase-2); margin-bottom:8px;">
+          <div class="approval-num">L2</div>
+          <div class="approval-info"><h5>Graphic Team Head</h5><p>Reviews and marks Approved or Rejected with comment</p></div>
+        </div>
+        <div class="approval-row" style="background:var(--phase-2);">
+          <div class="approval-num">L3</div>
+          <div class="approval-info"><h5>Director</h5><p>Final approval → Approved or Rework required</p></div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Final Status</h4>
+        <div class="status-flow">
+          <div class="status-step"><div class="status-dot" style="background:var(--green)"></div>Approved</div>
+          <div class="status-arrow" style="margin-left:5px;">↓</div>
+          <div class="status-step"><div class="status-dot" style="background:var(--purple)"></div><strong>Locked (no further edits)</strong></div>
+        </div>
+      </div>`
+  },
+  'catalog-entry': {
+    title: 'Brand Team Catalog Entry',
+    subtitle: 'Phase 3 — Basic Catalog Data',
+    body: `
+      <div class="detail-section">
+        <h4>Fields (Editable by Brand Executive)</h4>
+        <div class="field-list">
+          <div class="field-item"><span class="field-name">Product Name</span><span class="field-badge req">Required</span></div>
+          <div class="field-item"><span class="field-name">Brand</span><span class="field-badge req">Required</span></div>
+          <div class="field-item"><span class="field-name">Master Category</span><span class="field-badge req">Required</span></div>
+          <div class="field-item"><span class="field-name">RCM</span><span class="field-badge req" style="background:#FFF4ED;color:var(--accent)">Advertising Team ONLY</span></div>
+          <div class="field-item"><span class="field-name">PLC</span><span class="field-badge req">Required</span></div>
+          <div class="field-item"><span class="field-name">Model Number</span><span class="field-badge req">Required · Unique</span></div>
+          <div class="field-item"><span class="field-name">Pack Size</span><span class="field-badge req">Required</span></div>
+          <div class="field-item"><span class="field-name">Platform</span><span class="field-badge req">Required</span></div>
+          <div class="field-item"><span class="field-name">Platform Product ID / ASIN</span><span class="field-badge req">Required · Unique</span></div>
+          <div class="field-item"><span class="field-name">Description</span><span class="field-badge req">Min 50 chars</span></div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Platform Identifiers</h4>
+        <div class="field-list">
+          <div class="field-item"><span class="field-name">Amazon → ASIN</span><span class="field-badge req">B0XXXXXXXXX</span></div>
+          <div class="field-item"><span class="field-name">Flipkart → FSN</span><span class="field-badge req">Alphanumeric</span></div>
+          <div class="field-item"><span class="field-name">Jiomart → SKU</span><span class="field-badge req">Custom string</span></div>
+          <div class="field-item"><span class="field-name">Shopify → Product ID</span><span class="field-badge req">Numeric</span></div>
+        </div>
+      </div>`
+  },
+  'finance-entry': {
+    title: 'Finance & Pricing Data Entry',
+    subtitle: 'Phase 3 — Restricted Fields',
+    body: `
+      <div class="detail-section">
+        <h4>Finance Fields & Authority</h4>
+        <div class="field-list">
+          <div class="field-item"><span class="field-name">Sourcing Price</span><span class="field-badge req">Category Manager</span></div>
+          <div class="field-item"><span class="field-name">GST %</span><span class="field-badge req">Category Manager</span></div>
+          <div class="field-item"><span class="field-name">Margin %</span><span class="field-badge req">Category Manager</span></div>
+          <div class="field-item"><span class="field-name">HSN Code</span><span class="field-badge req" style="background:#FDEAEA;color:var(--red)">Finance Head ONLY</span></div>
+          <div class="field-item"><span class="field-name">Tax Category</span><span class="field-badge req">Finance Team</span></div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Format Rules</h4>
+        <div class="field-list">
+          <div class="field-item"><span class="field-name">GST Slabs</span><span class="field-badge opt">0 / 5 / 12 / 18 / 28%</span></div>
+          <div class="field-item"><span class="field-name">HSN Code</span><span class="field-badge opt">6 or 8 digits</span></div>
+          <div class="field-item"><span class="field-name">Sourcing Price</span><span class="field-badge opt">INR · 2 decimal</span></div>
+        </div>
+      </div>`
+  },
+  'approval-l1': { title: 'Level 1 — Brand Executive Submits', subtitle: 'Catalog Approval Workflow', body: `<div class="detail-section"><h4>Action</h4><p>The Brand Executive completes the catalog form and clicks Submit. The system validates all mandatory fields before allowing submission. Any missing fields trigger an error.</p></div><div class="detail-section"><h4>Status Change</h4><div class="status-flow"><div class="status-step"><div class="status-dot" style="background:#D3D1C7"></div>Draft</div><div class="status-arrow" style="margin-left:5px;">↓</div><div class="status-step"><div class="status-dot" style="background:#185FA5"></div><strong>Submitted for Review</strong></div></div></div><div class="detail-section"><h4>What Happens Next</h4><p>Category Manager receives a notification (email + in-app) to begin Level 2 review.</p></div>` },
+  'approval-l2': { title: 'Level 2 — Category Manager', subtitle: 'Catalog Approval Workflow', body: `<div class="detail-section"><h4>Review Scope</h4><div class="field-list"><div class="field-item"><span class="field-name">Pricing accuracy</span><span class="field-badge req">Checked</span></div><div class="field-item"><span class="field-name">GST slab correctness</span><span class="field-badge req">Checked</span></div><div class="field-item"><span class="field-name">Margin validation</span><span class="field-badge req">Checked</span></div><div class="field-item"><span class="field-name">Platform mapping</span><span class="field-badge req">Checked</span></div></div></div><div class="detail-section"><h4>Actions Available</h4><div class="field-list"><div class="field-item"><span class="field-name">Approve</span><span class="field-badge opt">Advances to L3</span></div><div class="field-item"><span class="field-name">Reject with Comments</span><span class="field-badge req">Returns to Draft</span></div></div></div>` },
+  'approval-l3': { title: 'Level 3 — Director Approval 1', subtitle: 'Catalog Approval Workflow', body: `<div class="detail-section"><h4>Review Scope</h4><div class="field-list"><div class="field-item"><span class="field-name">Product viability</span><span class="field-badge req">Reviewed</span></div><div class="field-item"><span class="field-name">Catalog accuracy</span><span class="field-badge req">Reviewed</span></div><div class="field-item"><span class="field-name">Brand compliance</span><span class="field-badge req">Reviewed</span></div></div></div><div class="detail-section"><h4>Actions Available</h4><div class="field-list"><div class="field-item"><span class="field-name">Approve</span><span class="field-badge opt">Advances to L4</span></div><div class="field-item"><span class="field-name">Send for Rework</span><span class="field-badge req">Returns to originator</span></div></div></div>` },
+  'approval-l4': { title: 'Level 4 — Director Approval 2', subtitle: 'Final Catalog Approval', body: `<div class="detail-section"><h4>Final Sign-Off</h4><p>The second Director performs final validation. This is the highest level of approval in the system. On approval, the system automatically publishes the catalog record.</p></div><div class="detail-section"><h4>Actions Available</h4><div class="field-list"><div class="field-item"><span class="field-name">Final Approve</span><span class="field-badge opt">Triggers publish</span></div><div class="field-item"><span class="field-name">Return</span><span class="field-badge req">Returns to originator</span></div></div></div><div class="detail-section"><h4>Status</h4><div class="status-flow"><div class="status-step"><div class="status-dot" style="background:var(--purple)"></div>Director 2 Approved</div><div class="status-arrow" style="margin-left:5px;">↓</div><div class="status-step"><div class="status-dot" style="background:var(--primary)"></div><strong>Published</strong></div></div></div>` },
+  'publish': { title: 'Catalog Published', subtitle: 'Phase 5 — System Actions', body: `<div class="detail-section"><h4>Automated System Actions</h4><div class="field-list"><div class="field-item"><span class="field-name">Added to central catalog database</span><span class="field-badge opt">Instant</span></div><div class="field-item"><span class="field-name">Platform mapping activated</span><span class="field-badge opt">Instant</span></div><div class="field-item"><span class="field-name">Dashboard API sync triggered</span><span class="field-badge opt">&lt; 60 seconds</span></div><div class="field-item"><span class="field-name">Future unassigned sales prevented</span><span class="field-badge opt">Active</span></div></div></div>` },
+  'sync': { title: 'Dashboard API Sync', subtitle: 'Phase 5 — Real-Time Synchronization', body: `<div class="detail-section"><h4>Sync Behavior</h4><div class="field-list"><div class="field-item"><span class="field-name">Incremental sync (changed records only)</span><span class="field-badge opt">Efficient</span></div><div class="field-item"><span class="field-name">Dashboard reflects change</span><span class="field-badge opt">&lt; 2 minutes</span></div><div class="field-item"><span class="field-name">Failed sync alert + auto-retry</span><span class="field-badge req">Monitored</span></div><div class="field-item"><span class="field-name">Manual re-sync (Admin)</span><span class="field-badge opt">Available</span></div></div></div>` },
+  'recon': { title: 'Unassigned Sales Reconciliation', subtitle: 'Parallel Workflow — Reconciliation Module', body: `<div class="detail-section"><h4>Problem Detected</h4><p>Sales are received for an unknown ASIN, FSN, or SKU not in the catalog. System automatically creates an entry in the Unassigned Queue.</p></div><div class="detail-section"><h4>Resolution Steps</h4><div class="field-list"><div class="field-item"><span class="field-name">1. Executive opens Reconciliation Dashboard</span><span class="field-badge opt">Brand Exec</span></div><div class="field-item"><span class="field-name">2. View: Platform, ASIN/SKU, Sales Value, Orders</span><span class="field-badge opt">Read</span></div><div class="field-item"><span class="field-name">3. Click 'Add to Catalog' → pre-filled form</span><span class="field-badge req">Action</span></div><div class="field-item"><span class="field-name">4. Complete remaining fields</span><span class="field-badge req">Fill</span></div><div class="field-item"><span class="field-name">5. Submit → standard 4-level approval</span><span class="field-badge req">Automatic</span></div></div></div>` },
+  'role-adv': { title: 'Advertising Team', subtitle: 'ROLE_ADV · RCM Exclusive Authority', body: `
+      <div class="detail-section">
+        <h4>Exclusive Authority</h4>
+        <p>The Advertising Team is the ONLY role authorized to create and update the RCM field in the product catalog. Brand Executives and Category Managers have read-only access to RCM.</p>
+      </div>
+      <div class="detail-section">
+        <h4>Fields Owned</h4>
+        <div class="field-list">
+          <div class="field-item"><span class="field-name">RCM</span><span class="field-badge req">Exclusive Write</span></div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Workflow Trigger</h4>
+        <p>When a Brand Executive submits a catalog for review, the Advertising Team receives a notification to complete RCM before Category Manager pricing review (recommended gate).</p>
+      </div>` },
+  'role-be': { title: 'Brand Executive', subtitle: 'ROLE_BE · Level 1 Access', body: `<div class="detail-section"><h4>Primary Function</h4><p>Catalog data entry and initial product registration. First actor in the catalog workflow.</p></div><div class="detail-section"><h4>Can Edit</h4><div class="field-list"><div class="field-item"><span class="field-name">Product Name, Brand, Category</span><span class="field-badge opt">Write</span></div><div class="field-item"><span class="field-name">PLC, Model Number</span><span class="field-badge opt">Write</span></div><div class="field-item"><span class="field-name">Pack Size, Platform, ASIN/FSN</span><span class="field-badge opt">Write</span></div><div class="field-item"><span class="field-name">Description</span><span class="field-badge opt">Write</span></div></div></div><div class="detail-section"><h4>Cannot Edit</h4><div class="field-list"><div class="field-item"><span class="field-name">RCM</span><span class="field-badge req">Advertising Team only</span></div><div class="field-item"><span class="field-name">Sourcing Price, GST, Margin</span><span class="field-badge req">Read Only</span></div><div class="field-item"><span class="field-name">HSN Code, Tax Category</span><span class="field-badge req">Read Only</span></div></div></div>` },
+  'role-cm': { title: 'Category Manager', subtitle: 'ROLE_CM · Level 2 Approver', body: `<div class="detail-section"><h4>Exclusive Edit Rights</h4><div class="field-list"><div class="field-item"><span class="field-name">Sourcing Price</span><span class="field-badge opt">Write</span></div><div class="field-item"><span class="field-name">GST %</span><span class="field-badge opt">Write</span></div><div class="field-item"><span class="field-name">Margin %</span><span class="field-badge opt">Write</span></div></div></div><div class="detail-section"><h4>Approval Authority</h4><p>Level 2 approver in catalog workflow. Can Approve or Reject with mandatory comments. Receives notification when Brand Executive submits.</p></div>` },
+  'role-fh': { title: 'Finance Head (Sumit Gola)', subtitle: 'ROLE_FH · HSN Authority', body: `<div class="detail-section"><h4>Exclusive Authority</h4><p>The Finance Head is the ONLY role authorized to edit the HSN Code and Tax Category fields. No other user — including Admin by default — should modify these fields without Finance Head review.</p></div><div class="detail-section"><h4>Fields Owned</h4><div class="field-list"><div class="field-item"><span class="field-name">HSN Code (6-8 digits)</span><span class="field-badge req">Exclusive Write</span></div><div class="field-item"><span class="field-name">Tax Category</span><span class="field-badge req">Exclusive Write</span></div></div></div>` },
+  'role-dir': { title: 'Director', subtitle: 'ROLE_DIR · Final Authority', body: `<div class="detail-section"><h4>Approval Authority</h4><div class="field-list"><div class="field-item"><span class="field-name">Content Approval (Level 3)</span><span class="field-badge opt">Final content sign-off</span></div><div class="field-item"><span class="field-name">Catalog Approval Level 3</span><span class="field-badge opt">Director 1 review</span></div><div class="field-item"><span class="field-name">Catalog Approval Level 4</span><span class="field-badge opt">Director 2 final</span></div></div></div><div class="detail-section"><h4>Additional Authority</h4><p>Assigns content tasks to Graphic Team Head. Has read access to all system data. Ultimate accountability for all published catalog entries.</p></div>` },
+  'role-admin': { title: 'Admin', subtitle: 'ROLE_ADMIN · Full System Access', body: `<div class="detail-section"><h4>Admin Capabilities</h4><div class="field-list"><div class="field-item"><span class="field-name">User management & role assignment</span><span class="field-badge opt">Full</span></div><div class="field-item"><span class="field-name">Workflow override (advance/reset)</span><span class="field-badge opt">Full</span></div><div class="field-item"><span class="field-name">Edit any catalog field</span><span class="field-badge opt">Full</span></div><div class="field-item"><span class="field-name">Force dashboard re-sync</span><span class="field-badge opt">Full</span></div><div class="field-item"><span class="field-name">View all audit logs</span><span class="field-badge opt">Full</span></div></div></div>` },
+  'role-bm': { title: 'Brand Manager', subtitle: 'ROLE_BM · Review & Correction', body: `<div class="detail-section"><h4>Function</h4><p>Reviews and corrects catalog entries submitted by Brand Executives. Quality control layer before escalation to Category Manager. Can add correction comments but has limited write access.</p></div>` },
+  'role-gd': { title: 'Graphic Designer', subtitle: 'ROLE_GD · Content Production', body: `<div class="detail-section"><h4>Scope</h4><p>Stores files on Google Drive, then selects <strong>content type</strong> and adds <strong>Drive link</strong> per deliverable. No file upload in app. Marks tasks complete when all links are added.</p></div>` },
+  'role-gth': { title: 'Graphic Team Head', subtitle: 'ROLE_GTH · Content Approval L2', body: `<div class="detail-section"><h4>Responsibilities</h4><p>Distributes tasks to Graphic Designers. Opens Drive links to review work. Acts as Level 2 content approver — can approve or reject before Director sees the content.</p></div>` },
+  'mod-launch': { title: 'Product Launch Module', subtitle: 'Module 1', body: `<div class="detail-section"><h4>Features</h4><div class="field-list"><div class="field-item"><span class="field-name">EN / GTIN tracking</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Launch request creation</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Product timeline milestones</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Ownership assignment</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Status dashboard</span><span class="field-badge opt">Core</span></div></div></div>` },
+  'mod-content': { title: 'Content Workflow Module', subtitle: 'Module 2', body: `<div class="detail-section"><h4>Features</h4><div class="field-list"><div class="field-item"><span class="field-name">Task assignment (Director → Team Head → Designer)</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Content type + Drive link (7 types)</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Link version history (last 10 per type)</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">3-level approval chain</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Rejection & rework tracking</span><span class="field-badge opt">Core</span></div></div></div>` },
+  'mod-catalog': { title: 'Catalog Management Module', subtitle: 'Module 3 — Central Database', body: `<div class="detail-section"><h4>Features</h4><div class="field-list"><div class="field-item"><span class="field-name">Product master record</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Platform mapping (Amazon, Flipkart, Jiomart, Shopify)</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Duplicate ASIN/FSN/Model prevention</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Field-level role-based access</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Catalog version history</span><span class="field-badge opt">Core</span></div></div></div>` },
+  'mod-approval': { title: 'Approval Engine', subtitle: 'Module 4 — Workflow Orchestration', body: `<div class="detail-section"><h4>Features</h4><div class="field-list"><div class="field-item"><span class="field-name">4-level sequential catalog approval</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Role-based routing</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Immutable audit logs</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Approval comments</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">SLA tracking + escalation</span><span class="field-badge opt">P1</span></div><div class="field-item"><span class="field-name">Admin override</span><span class="field-badge opt">Core</span></div></div></div>` },
+  'mod-recon': { title: 'Reconciliation Module', subtitle: 'Module 5 — Unassigned Sales', body: `<div class="detail-section"><h4>Features</h4><div class="field-list"><div class="field-item"><span class="field-name">Auto-detect unknown platform IDs</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Unassigned queue (&lt;15min latency)</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Pre-filled catalog form from queue</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Bulk reconciliation</span><span class="field-badge opt">P1</span></div><div class="field-item"><span class="field-name">Auto-match by title similarity (AI)</span><span class="field-badge req">P2 Future</span></div></div></div>` },
+  'mod-sync': { title: 'Dashboard Sync Engine', subtitle: 'Module 6 — Real-Time Accuracy', body: `<div class="detail-section"><h4>Features</h4><div class="field-list"><div class="field-item"><span class="field-name">Auto API trigger on catalog change</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Incremental sync (changed records only)</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Sync status monitoring</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Failed sync alert + auto-retry</span><span class="field-badge opt">Core</span></div><div class="field-item"><span class="field-name">Manual re-sync (Admin only)</span><span class="field-badge opt">Core</span></div></div></div><div class="detail-section"><h4>SLA Targets</h4><div class="field-list"><div class="field-item"><span class="field-name">Dashboard updated after publish</span><span class="field-badge opt">&lt; 2 minutes</span></div><div class="field-item"><span class="field-name">Unassigned queue populated</span><span class="field-badge opt">&lt; 15 minutes</span></div></div></div>` },
+};
+
+function openDetail(id) {
+  const d = details[id];
+  if (!d) return;
+  document.getElementById('detail-title').textContent = d.title;
+  document.getElementById('detail-subtitle').textContent = d.subtitle;
+  document.getElementById('detail-body').innerHTML = d.body;
+  document.getElementById('detail-panel').classList.add('open');
+  document.getElementById('backdrop').classList.add('open');
+}
+
+function closeDetail() {
+  document.getElementById('detail-panel').classList.remove('open');
+  document.getElementById('backdrop').classList.remove('open');
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  ['flow','roles','modules','status','requirements'].forEach(t => {
+    const panel = document.getElementById('tab-' + t);
+    if (panel) panel.style.display = t === tab ? 'block' : 'none';
+  });
+  closeDetail();
+}
+
+function filterTeam(team, el) {
+  document.querySelectorAll('.req-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.req-team-block').forEach(block => {
+    if (team === 'all') {
+      block.classList.remove('hidden');
+    } else {
+      block.classList.toggle('hidden', block.dataset.team !== team);
+    }
+  });
+}
+
+const EMAIL_CONTEXT = `AVA International — Catalog & Product Launch System
+Team-Wise Requirements & Data Formats
+
+To: yashjeet.singh@avaipl.com
+Subject: AVA Catalog System — Team-Wise Requirements & Formats
+
+Dear Yashjeet,
+
+Please find the team-wise requirements for the AVA Catalog & Product Launch Management System.
+
+PROBLEM WE ARE SOLVING:
+Sales on Amazon, Flipkart, Jiomart, and Shopify were landing in "Unassigned" because platform IDs (ASIN/FSN/SKU) were missing from our catalog. This system ensures every product is catalogued, approved, and synced.
+
+GLOBAL RULES (ALL TEAMS):
+- Cannot publish without: Brand, Category, RCM (Advertising), HSN (Finance Head), GST, Platform ID, all 4 approvals
+- RCM: Advertising Team ONLY
+- HSN: Finance Head (Sumit Gola) ONLY
+- No duplicate ASIN, FSN, or Model Number
+
+TEAM SUMMARIES:
+
+1) PRODUCT LAUNCH + GS1
+Fields: Product Name (3-200 chars), Brand, Product Type, GTIN (8-14 digits), Initial Category, Launch Date
+Status: Draft → EN Created
+
+2) CONTENT / CREATIVE
+Content: Select type (Product Images, Lifestyle, A+, Infographics, Video, Copy, Banners) + Google Drive link per row — NO file upload in system
+Approval: Designer → Team Head → Director → Locked
+
+3) BRAND TEAM (Executive + Manager)
+Enter: Product Name, Brand, Category, PLC, Model Number (unique), Pack Size, Description (min 50 chars)
+Platform IDs: Amazon ASIN (B0+8 chars), Flipkart FSN, Jiomart SKU, Shopify Product ID
+Do NOT enter: RCM, pricing, GST, HSN
+Action: Submit for Review
+
+4) ADVERTISING TEAM
+RCM field ONLY — exclusive authority, required before publish
+
+5) CATEGORY MANAGER
+Sourcing Price (INR 1299.00), GST (0/5/12/18/28), Margin (0-100%)
+Approval L2: Approve or Reject (comment required)
+
+6) FINANCE
+HSN Code: 6-8 digits (Finance Head only), Tax Category (Finance Team)
+
+7) DIRECTOR
+Content L3 + Catalog L3 & L4 final approval (triggers publish)
+
+8) RECONCILIATION
+Brand Executive resolves Unassigned Queue → Add to Catalog → same approval flow
+
+ATTACHMENTS: FEATURE_DOCS.md, REQUIREMENTS_ASSESSMENT.md, TEAM_REQUIREMENTS_EMAIL.md, ui-flowchart.html
+
+Open ui-flowchart.html → Team Requirements tab for full interactive reference.
+
+Best regards`;
+
+function copyEmailContext() {
+  navigator.clipboard.writeText(EMAIL_CONTEXT).then(() => {
+    const toast = document.getElementById('copy-toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = EMAIL_CONTEXT;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    document.getElementById('copy-toast').classList.add('show');
+    setTimeout(() => document.getElementById('copy-toast').classList.remove('show'), 2500);
+  });
+}
+
+function openMailto() {
+  const subject = encodeURIComponent('AVA Catalog System — Team-Wise Requirements & Formats');
+  const body = encodeURIComponent(EMAIL_CONTEXT);
+  window.location.href = 'mailto:yashjeet.singh@avaipl.com?subject=' + subject + '&body=' + body;
+}
+</script>
+</body>
+</html>
